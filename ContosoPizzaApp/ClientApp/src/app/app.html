@@ -1,0 +1,39 @@
+<header class="topbar">
+  <h1>🍕 Contoso Pizza</h1>
+  <p>Angular front end &middot; ASP.NET Core Web API &middot; SQL Server with Entity Framework Core</p>
+</header>
+
+<main class="container">
+  @if (message()) {
+    <div class="alert success">{{ message() }}</div>
+  }
+  @if (error()) {
+    <div class="alert error">{{ error() }}</div>
+  }
+
+  <section class="card">
+    <h2>{{ editing() ? 'Edit pizza' : 'Add a pizza' }}</h2>
+    <app-pizza-form
+      [pizza]="editing()"
+      (saved)="onSave($event)"
+      (cancelled)="cancelEdit()" />
+  </section>
+
+  <section class="card">
+    <h2>Menu ({{ pizzas().length }})</h2>
+    <app-pizza-list
+      [pizzas]="pizzas()"
+      [loading]="loading()"
+      (editPizza)="startEdit($event)"
+      (deletePizza)="onDelete($event)" />
+  </section>
+
+  <section class="card">
+    <h2>Import JSON</h2>
+    <p class="muted">Paste a JSON array of pizzas and save them all into the database in one go.</p>
+    <textarea rows="7" [(ngModel)]="bulkText" spellcheck="false"></textarea>
+    <div class="actions">
+      <button class="btn primary" (click)="importJson()">Save JSON to database</button>
+    </div>
+  </section>
+</main>
